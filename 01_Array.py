@@ -132,7 +132,7 @@ class MeraList:
 
     #gemini generated need to understand    
     def extend(self, iterable):
-        if iterable is self:
+        if iterable is self: #how this self and iterable works
             iterable = [self.A[i] for i in range(self.n)]
         for item in iterable:
             self.append(item)
