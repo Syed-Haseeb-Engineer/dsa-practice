@@ -69,11 +69,28 @@ class MeraList:
     #     parts = [str(self.A[i]) for i in range(self.n)]
     #     return "[" + ",".join(parts) + "]"
 
-    def __getitem__(self, index):
-        if 0<=self.n:
-            return self.A[index]
-        else:
-            return "IndexError - Index Out of Range"
+    # def __getitem__(self, index):
+    #     if index<0:         #negative indexing
+    #         index+=self.n
+    #     if 0<=self.n:
+    #         return self.A[index]
+    #     else:
+    #         return "IndexError - Index Out of Range"
+    
+    def __getitem__(self,index):
+        if isinstance(index,slice):
+            start,stop,step=index.indices(self.n)
+            result = MeraList()
+            for i in range(start,stop,step):
+                result.append(self.A[i])
+            return result
+        if isinstance(index,int):
+            if index<0:
+                index+=self.n
+            if 0<=index<self.n:
+                return self.A[index]
+            raise "IndexError - Index Out of Range"
+        raise TypeError("List indices must be integers or slices")
 
     def __delitem__(self, pos):
         #delete
@@ -82,6 +99,9 @@ class MeraList:
                 self.A[i]=self.A[i+1]
 
             self.n=self.n-1
+
+    def __add__(self,other):
+        return self.merge(other)
             
     #append method
     def append(self,item): #note method is whatever in class. function means outside of class
@@ -137,6 +157,21 @@ class MeraList:
         for item in iterable:
             self.append(item)
 
+    def merge(self,other):
+        merged=MeraList()
+        for i in range(self.n):
+            merged.append(self.A[i])
+        if isinstance(other,MeraList):
+            for i in range(other.n):
+                merged.append(other[i])
+        try:
+            iterator=iter(other)
+        except TypeError as exc:
+            raise TypeError("Can only merge Meralist with another Meralist or iterable")
+        for item in iterator:
+            merged.append(item)
+        return merged
+
     def __resize(self,new_capacity):
         #create a new array with new capacity
         B=self.__make_array(new_capacity)#callling make array method
@@ -185,6 +220,10 @@ print(L)
 L2=[1.2,3,5,6]
 L.extend(L2)
 print(L)
+print(L[-1])#negative indexing
+print(L.merge(L2)) #merge
+print(L+L2)
+print(L[0:7]) #slicing
 
 # L = MeraList()          #──▶ __init__ (size=1, n=0, A=[<1 slot>])
 # print(L)                #──▶ __str__  ──▶ "[]"
