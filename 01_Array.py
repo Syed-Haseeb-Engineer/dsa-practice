@@ -132,7 +132,7 @@ class MeraList:
 
     #gemini generated need to understand    
     def extend(self, iterable):
-        if iterable is self: #how this self and iterable works
+        if iterable is self: #comparing memory location
             iterable = [self.A[i] for i in range(self.n)]
         for item in iterable:
             self.append(item)
@@ -182,7 +182,8 @@ del L[3]
 print(L)
 L.remove(3.4)
 print(L)
-L.extend(L)
+L2=[1.2,3,5,6]
+L.extend(L2)
 print(L)
 
 # L = MeraList()          #──▶ __init__ (size=1, n=0, A=[<1 slot>])
