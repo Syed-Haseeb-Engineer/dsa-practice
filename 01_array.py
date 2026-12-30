@@ -125,6 +125,7 @@ class MeraList:
         self.n=0
         self.size=1
 
+    #note in build in python list find is not available
     def find(self,item):
         for i in range(self.n):
             if self.A[i]==item:
@@ -237,4 +238,16 @@ print(L[0:7]) #slicing
 # L.insert(0, 90)         #──▶ normal method (n: 4 → 5)
 # del L[3]                #──▶ __delitem__(3) (shifts left, n: 5 → 4)
 # L.remove(3.4)           #──▶ find(3.4) → __delitem__(pos) (n: 4 → 3)
+# %%
+import ctypes
+
+capacity =3
+raw_array=(capacity * ctypes.py_object)()
+raw_array[1]=1
+print(raw_array[1])
+
+#ctypes is a module which is used to create dynamic array/list in python
+#ctypes.py_object is used to point to memory address
+#(capacity*ctypes.py_object) is create array of capacity value. means instead of multiplying it create pointers of capacity value in memory
+#() at last it used to call the fucation
 # %%
