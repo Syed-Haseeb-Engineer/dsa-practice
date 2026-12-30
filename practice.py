@@ -41,12 +41,17 @@ class MeraList:
 
     #magic method for indexing
     def __getitem__(self, index):
+        #negative indexing
+        if index>0:
+            index+=self.n
 
         #positive indexing
         if 0<=index<self.n:
             return self.A[index]
         else:
             return "Index Out or Range"
+    
+    #magic method for deliting item
     def __delitem__(self, pos):
         if pos<=self.n:
             for i in range(pos,self.n-1):
@@ -102,6 +107,13 @@ class MeraList:
         else:
             return pos
 
+    def extend(self,iteratable):
+        if iteratable is self:
+            iteratable=[self.A[i] for i in range(self.n)]
+        for item in iteratable:
+            self.append(item)
+    
+            
 
     #method with private to resize array(new array)
     def __resize(self,new_capacity):
@@ -144,4 +156,8 @@ L.remove(1)
 print(L)
 L.remove(1)
 print(L)
+L2=[1,2,3,4,5]
+L.extend(L2)
+print(L)
+print(L[-1])
 # %%

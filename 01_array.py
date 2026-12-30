@@ -38,6 +38,7 @@ for i in range(100):
 #11.remove
 
 # need to solve by myself
+#sort/min/max/sum
 # extend
 # negative indexing
 # slicing 
