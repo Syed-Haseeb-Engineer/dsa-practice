@@ -252,3 +252,56 @@ print(raw_array[1])
 #(capacity*ctypes.py_object) is create array of capacity value. means instead of multiplying it create pointers of capacity value in memory
 #() at last it used to call the fucation
 # %%
+def min(self):
+        if self.n == 0:
+            raise ValueError("min() arg is an empty MeraList")
+        current_min = self.A[0]
+        for i in range(1, self.n):
+            if self.A[i] < current_min:
+                current_min = self.A[i]
+        return current_min
+
+    def max(self):
+        if self.n == 0:
+            raise ValueError("max() arg is an empty MeraList")
+        current_max = self.A[0]
+        for i in range(1, self.n):
+            if self.A[i] > current_max:
+                current_max = self.A[i]
+        return current_max
+
+    def sum(self, start=0):
+        total = start
+        for i in range(self.n):
+            total += self.A[i]
+        return total
+
+    def sort(self, reverse=False):
+        def _merge_sort(arr):
+            if len(arr) <= 1:
+                return arr
+            mid = len(arr) // 2
+            left = _merge_sort(arr[:mid])
+            right = _merge_sort(arr[mid:])
+            return _merge(left, right)
+
+        def _merge(left, right):
+            merged = []
+            i = j = 0
+            while i < len(left) and j < len(right):
+                cond = (right[j] < left[i]) if reverse else (left[i] <= right[j])
+                if cond:
+                    merged.append(left[i])
+                    i += 1
+                else:
+                    merged.append(right[j])
+                    j += 1
+            merged.extend(left[i:])
+            merged.extend(right[j:])
+            return merged
+
+        items = [self.A[i] for i in range(self.n)]
+        sorted_items = _merge_sort(items)
+        for i, item in enumerate(sorted_items):
+            self.A[i] = item
+# %%
