@@ -70,6 +70,7 @@ class MeraList:
     #     parts = [str(self.A[i]) for i in range(self.n)]
     #     return "[" + ",".join(parts) + "]"
 
+
     # def __getitem__(self, index):
     #     if index<0:         #negative indexing
     #         index+=self.n
@@ -78,6 +79,7 @@ class MeraList:
     #     else:
     #         return "IndexError - Index Out of Range"
     
+    #below one is from gemini
     def __getitem__(self,index):
         if isinstance(index,slice):
             start,stop,step=index.indices(self.n)
@@ -189,70 +191,9 @@ class MeraList:
     def __make_array(self,capacity):
         #creates a C type array (static,referential) with size capacity
         return (capacity*ctypes.py_object)()
-L=MeraList()
-type(L)
-print(L)
 
-
-
-print(len(L)) #to get len we use len magic function
-
-L.append('hello')
-L.append(3.4)
-L.append(True)
-L.append(100)
-L.append(45)
-
-print(len(L))
-print(L)          # calls str(L) -> L.__str__() -> writes to stdout
-# print(str(L))     # explicit str() conversion, same result
-# print(L.__str__())# direct call (avoid in normal code; prefer print/str)
-print(L[0])
-L.pop()
-print(L)
-# L.clear()
-print(L)
-print(L.find(100))
-L.insert(0,90)
-print(L)
-del L[3]
-print(L)
-L.remove(3.4)
-print(L)
-L2=[1.2,3,5,6]
-L.extend(L2)
-print(L)
-print(L[-1])#negative indexing
-print(L.merge(L2)) #merge
-print(L+L2)
-print(L[0:7]) #slicing
-
-# L = MeraList()          #──▶ __init__ (size=1, n=0, A=[<1 slot>])
-# print(L)                #──▶ __str__  ──▶ "[]"
-# print(len(L))           #──▶ __len__  ──▶ 0
-# L.append(...) x5        #──▶ normal method (resizes 1→2→4→8 via __make_array / __resize)
-# print(len(L))           #──▶ __len__  ──▶ 5
-# print(L)                #──▶ __str__  ──▶ "[hello,3.4,True,100,45]"
-# print(L[0])             #──▶ __getitem__(0) ──▶ "hello"
-# L.pop()                 #──▶ normal method (n: 5 → 4)
-# print(L)                #──▶ __str__  ──▶ "[hello,3.4,True,100]"
-# L.insert(0, 90)         #──▶ normal method (n: 4 → 5)
-# del L[3]                #──▶ __delitem__(3) (shifts left, n: 5 → 4)
-# L.remove(3.4)           #──▶ find(3.4) → __delitem__(pos) (n: 4 → 3)
-# %%
-import ctypes
-
-capacity =3
-raw_array=(capacity * ctypes.py_object)()
-raw_array[1]=1
-print(raw_array[1])
-
-#ctypes is a module which is used to create dynamic array/list in python
-#ctypes.py_object is used to point to memory address
-#(capacity*ctypes.py_object) is create array of capacity value. means instead of multiplying it create pointers of capacity value in memory
-#() at last it used to call the fucation
-# %%
-def min(self):
+    #below is copied from gemini
+    def min(self):
         if self.n == 0:
             raise ValueError("min() arg is an empty MeraList")
         current_min = self.A[0]
@@ -304,4 +245,85 @@ def min(self):
         sorted_items = _merge_sort(items)
         for i, item in enumerate(sorted_items):
             self.A[i] = item
+L=MeraList()
+type(L)
+print(L)
+
+
+
+print(len(L)) #to get len we use len magic function
+
+L.append('hello')
+L.append(3.4)
+L.append(True)
+L.append(100)
+L.append(45)
+
+print(len(L))
+print(L)          # calls str(L) -> L.__str__() -> writes to stdout
+# print(str(L))     # explicit str() conversion, same result
+# print(L.__str__())# direct call (avoid in normal code; prefer print/str)
+print(L[0])
+L.pop()
+print(L)
+# L.clear()
+print(L)
+print(L.find(100))
+L.insert(0,90)
+print(L)
+del L[3]
+print(L)
+L.remove(3.4)
+print(L)
+L2=[1.2,3,5,6]
+L.extend(L2)
+print(L)
+print(L[-1])#negative indexing
+print(L.merge(L2)) #merge
+print(L+L2)
+print(L[0:7]) #slicing
+
+#gemini generated
+print("gemini generated")
+nums = MeraList()
+for x in [40, 10, 30, 20]:
+    nums.append(x)
+
+print("Before sort:", nums)          # [40,10,30,20]
+print("Min:", nums.min())            # 10
+print("Max:", nums.max())            # 40
+print("Sum:", nums.sum())            # 100
+print("Sum + 5:", nums.sum(5))        # 105
+
+nums.sort()                          # mutates nums in place; returns None
+print("Sorted asc:", nums)           # [10,20,30,40]
+
+nums.sort(reverse=True)              # descending in place
+print("Sorted desc:", nums)          # [40,30,20,10]
+
+# L = MeraList()          #──▶ __init__ (size=1, n=0, A=[<1 slot>])
+# print(L)                #──▶ __str__  ──▶ "[]"
+# print(len(L))           #──▶ __len__  ──▶ 0
+# L.append(...) x5        #──▶ normal method (resizes 1→2→4→8 via __make_array / __resize)
+# print(len(L))           #──▶ __len__  ──▶ 5
+# print(L)                #──▶ __str__  ──▶ "[hello,3.4,True,100,45]"
+# print(L[0])             #──▶ __getitem__(0) ──▶ "hello"
+# L.pop()                 #──▶ normal method (n: 5 → 4)
+# print(L)                #──▶ __str__  ──▶ "[hello,3.4,True,100]"
+# L.insert(0, 90)         #──▶ normal method (n: 4 → 5)
+# del L[3]                #──▶ __delitem__(3) (shifts left, n: 5 → 4)
+# L.remove(3.4)           #──▶ find(3.4) → __delitem__(pos) (n: 4 → 3)
 # %%
+import ctypes
+
+capacity =3
+raw_array=(capacity * ctypes.py_object)()
+raw_array[1]=1
+print(raw_array[1])
+
+#ctypes is a module which is used to create dynamic array/list in python
+#ctypes.py_object is used to point to memory address
+#(capacity*ctypes.py_object) is create array of capacity value. means instead of multiplying it create pointers of capacity value in memory
+#() at last it used to call the fucation
+# %%
+
